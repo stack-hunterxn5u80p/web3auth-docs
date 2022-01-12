@@ -1,9 +1,9 @@
 ---
 title: Getting started with Web3Auth
-image: "/contents/web3auth-apple.png"
+image: "/contents/web3auth-getStarted.png"
 description: Installing and getting started with Web3Auth.
-order: 12
-category: auth
+order: 0
+category: app
 ---
 
 import Tabs from "@theme/Tabs";
@@ -18,12 +18,12 @@ This guide is a hello world tutorial to get quickly familiar with Web3Auth.We wi
 
 Install Web3Auth sdk from npm to use and configure web3auth modal. We are also installing `@web3auth/base` package to get access to common types and interfaces for web3auth.
 
-> npm i --save web3auth
+> npm i --save @web3auth/web3auth
 > npm i --save @web3auth/base
 
 ## Initialize web3auth instance
 
-We need `clientId` and `chainNamespace` to initialize web3auth class. You can get your `clientId` by registering your app on [developer dashboard](https://developer.tor.us), whereas `chainNamespace` signifies the type of chain you want to initialize web3auth with, currently it supports `eip155` for evm compatible chains and `solana` for solana blockchain.
+We need `clientId` and `chainNamespace` to initialize web3auth class. You can get your `clientId` by registering your app on [developer dashboard](https://developer.web3auth.io), whereas `chainNamespace` signifies the type of chain you want to initialize web3auth with, currently it supports `eip155` for evm compatible chains and `solana` for solana blockchain.
 
 ```ts
     import { Web3Auth } from "@web3auth/web3auth";
@@ -33,8 +33,8 @@ We need `clientId` and `chainNamespace` to initialize web3auth class. You can ge
     // will initialize the modal with ethereum mainnet
     // by default.
     const web3auth = new Web3Auth({
-         chainNamespace: CHAIN_NAMESPACES.EIP155,
-         clientId: "localhost-id"
+        chainConfig: { chainNamespace: CHAIN_NAMESPACES.EIP155 }
+        clientId: "localhost-id" // get your clientId from https://developer.web3auth.io
     });
 
     await web3auth.initModal();
@@ -43,7 +43,7 @@ We need `clientId` and `chainNamespace` to initialize web3auth class. You can ge
 
 ## Subscribe to login events
 
-We can get notified by various events during user's login session by subsribing to web3auth events. You can implement the logic of checking whether user is logged in or not based on these events. Below is the code snippet for subscribing to web3auth events.
+We can get notified by various events during user's login session by subscribing to web3auth events. You can implement the logic of checking whether user is logged in or not based on these events. Below is the code snippet for subscribing to web3auth events.
 
 ```ts
 
@@ -59,8 +59,7 @@ We can get notified by various events during user's login session by subsribing 
         console.log("disconnected");
       });
       web3auth.on(ADAPTER_STATUS.ERRORED, (error) => {
-        console.log("some
- error or user have cancelled login request", error);
+        console.log("some error or user have cancelled login request", error);
       });
     },
 
@@ -93,24 +92,6 @@ Once user is connected you can get the information available for authenticated u
 
 We can do sign transactions and make rpc calls to connected chain by using `provider` available on `web3auth` instance once user is logged in. Refer to documentation about `providers` to know more about the rpc calls available on provider for each `chainNamespace`.
 
-Here we will simply sign a transaction to send eth using web3auth provider which is fully compatible with web3 js library for ethereum blockchain.
-
-```ts
-import { SafeEventEmitterProvider } from "@web3auth/base";
-
-
-  try {
-    const web3 = new Web3(web3auth.provider);
-    const accounts = await web3.eth.getAccounts();
-    console.log("pubKey", accounts)
-    const txRes = await web3.eth.sendTransaction({ from: accounts[0], to: accounts[0], value: web3.utils.toWei("0.01") })
-    console.log("txRes", txRes)
-  } catch (error) {
-    console.log("error", error)
-  }
-
-```
-
 ## Logout
 
 At last we can also add function to logout user session.
@@ -122,7 +103,7 @@ Calling `logout` function will disconnect user session and it will emit `DISCONN
 
 ## Done
 
-You have completed this tutorial,you can refer to working code of this tutorial [here]("https://github.com/Web3Auth/Web3Auth/examples/vue-app/src/BeginnerExample.vue").
+You have completed this tutorial,you can refer to working code of this tutorial [here]("https://github.com/Web3Auth/Web3Auth/examples/vue-app/src/default/defaultModal.vue").
 
 <!-- From here you can proceed to guides about :-
 - Configuring web3auth modal to use or configure various login adapters and custom chain config
