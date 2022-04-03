@@ -22,7 +22,13 @@ import { ADAPTER_STATUS, CONNECTED_EVENT_DATA, SafeEventEmitterProvider, WALLET_
 import { LOGIN_MODAL_EVENTS } from "@web3auth/ui";
 import { Web3Auth } from "@web3auth/web3auth";
 import { ref, onMounted } from "vue";
-import { getWalletProvider } from "../services/wallet-provider";
+// REPLACE-web3authChainRpcImport-
+
+// REPLACE-web3authChainNamespace-
+
+// REPLACE-web3authConstructor-
+
+// REPLACE-web3authInit-
 
 export default {
   name: "Home",
@@ -34,36 +40,17 @@ export default {
     const loginButtonStatus = ref<string>("");
     const connecting = ref<boolean>(false);
     const provider = ref<SafeEventEmitterProvider | null>(null);
-    let web3auth = new Web3Auth({
-      clientId: "BOe7qrN4pt6HWTnfMTySpftXgfE2zWzytNIicoiQ3_kAT9SVsW8DqzcSZ5Y6ybfUO8cjU418NY7flP4GBbWXn2U",
-      chainConfig: { chainNamespace: "eip155" },
-    });
+
+    let web3auth = new Web3Auth(web3AuthCtorParams);
     onMounted(async () => {
       try {
         loading.value = true;
-        web3auth = new Web3Auth({
-          clientId: "BOe7qrN4pt6HWTnfMTySpftXgfE2zWzytNIicoiQ3_kAT9SVsW8DqzcSZ5Y6ybfUO8cjU418NY7flP4GBbWXn2U",
-          chainConfig: { chainNamespace: "eip155" },
-          uiConfig: {
-            theme: "dark",
-            loginMethodsOrder: ["facebook", "twitter"],
-            appLogo: "",
-          },
-        });
+
+        web3auth = new Web3Auth(web3AuthCtorParams);
+
         subscribeAuthEvents();
-        await web3auth.initModal({
-          modalConfig: {
-            [WALLET_ADAPTERS.OPENLOGIN]: {
-              label: "openlogin",
-              loginMethods: {
-                reddit: {
-                  showOnModal: false,
-                  name: "reddit",
-                },
-              },
-            },
-          },
-        });
+
+        await web3auth.initModal(initParams);
       } catch (error) {
         console.log("error", error);
         uiConsole("error", error);
@@ -113,7 +100,7 @@ export default {
       if (!provider.value) {
         throw new Error("provider is not set");
       }
-      const rpc = getWalletProvider("ethereum", provider.value);
+      // REPLACE-web3authChainRpc-
       const userAccount = await rpc.getAccounts();
       uiConsole(userAccount);
     }
