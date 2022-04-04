@@ -3,7 +3,8 @@ import { Web3Auth, Web3AuthOptions } from "@web3auth/web3auth";
 import { useEffect, useState } from "react";
 import "./App.css";
 import { web3AuthParams } from "./input";
-import { getAccounts, getBalance, sendTransaction, signMessage, signTransaction } from "./solana";
+
+// REPLACE-wallet-provider-
 
 function App() {
   const [web3AuthInstance, setWeb3AuthInstance] = useState<Web3Auth | null>(null);
