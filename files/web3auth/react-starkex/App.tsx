@@ -72,7 +72,7 @@ function App() {
   };
 
   const onGetStarkHDAccount = async () => {
-    await getStarkHDAccount();
+    await getStarkAccount();
   };
 
   const onMintRequest = async () => {
