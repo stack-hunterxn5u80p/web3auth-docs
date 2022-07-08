@@ -5,15 +5,42 @@
 }
 
 .card {
+  border: 1px solid #f5f7f9;
   flex-basis: 49%;
   background: #f5f7f9;
+  box-shadow: 0px 14px 30px rgba(3, 100, 255, 0.06);
   text-decoration: none;
-  border-radius: 6px;
-  margin-bottom: 2%;
+  border-radius: 8px;
   padding: 30px 40px;
+  color: #415875;
+  margin-bottom: 2%;
 }
 
-@media (max-width: 1156px) {
+.card .headline {
+  color: #415875;
+}
+
+.card .description {
+  color: #415875;
+}
+
+.card:hover {
+  border: 1px solid rgba(3, 100, 255, 0.1);
+}
+
+.cardIcon {
+  height: 40px;
+  width: 40px;
+}
+
+h2 {
+  color: #445b78;
+  margin-top: 30px;
+  margin-bottom: 20px;
+  font-size: 32px;
+}
+
+@media (max-width: 996px) {
   .container {
     flex-direction: column;
   }
@@ -22,45 +49,45 @@
   }
 }
 
-.card .headline {
-  font-family: Avenir;
-  font-style: normal;
-  font-weight: bold;
-  font-size: 16px;
-  color: black;
-}
-
 .card .title {
   font-size: 20px;
-  color: #0364ff;
+  line-height: 25px;
+  color: #405774;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
 .card a.footer {
   color: #0364ff;
   font-weight: bold;
-  background-image: url(/images/next-arrow.svg);
-  background-repeat: no-repeat;
-  background-size: auto;
-  background-position: 100% 50%;
   display: block;
-  margin-left: 0px;
-  padding: 0px;
-  padding-right: 22px;
-  width: fit-content;
 }
 
 html[data-theme="dark"] .card {
-  background: #242526;
+  border: 1px solid #2e303b;
+  background: #2e303b;
+  box-shadow: 0px 14px 30px rgba(0, 0, 0, 0.3);
+  color: #b3c0ce;
+}
+
+html[data-theme="dark"] .card:hover {
+  border: 1px solid #5f657a;
 }
 
 html[data-theme="dark"] .card .title {
-  color: #5094ff;
+  color: #d3d3d4;
 }
-
 html[data-theme="dark"] .card a.footer {
-  color: #5094ff;
+  color: #8cc8ff;
+}
+html[data-theme="dark"] h2 {
+  color: #d3d3d4;
 }
 
 html[data-theme="dark"] .card .headline {
-  color: rgb(243, 243, 243);
+  color: #d3d3d4;
+}
+
+html[data-theme="dark"] .card .description {
+  color: #d3d3d4;
 }
