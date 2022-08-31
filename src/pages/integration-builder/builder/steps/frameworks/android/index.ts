@@ -37,7 +37,12 @@ const reactSteps = {
     const newFiles = files;
     const replacementAggregator = new ReplaceFileAggregator();
 
+    const FILENAME_ANDROIDMANIFEST = "frameworks/android/AndroidManifest.xml";
     const FILENAME_MAINACTIVITY = "frameworks/android/MainActivity.kt";
+    const FILENAME_SETTINGSGRADLE = "frameworks/android/settings.gradle";
+    const FILENAME_BUILDGRADLE = "frameworks/android/build.gradle";
+    const FILENAME_STRINGS = "frameworks/android/strings.xml";
+    const FILENAME_ACTIVITY_MAIN_XML = "frameworks/android/activity_main.xml";
 
     const ConstructorCodeAndroid = getConstructorCodeAndroid(whitelabel === "yes", customAuthentication === "yes");
     newFiles[FILENAME_MAINACTIVITY] = replacementAggregator.replaceFileVariable(
@@ -55,76 +60,75 @@ const reactSteps = {
       LoginCodeAndroid
     );
 
-    filenames.push(FILENAME_MAINACTIVITY);
-
-    filenames.push("frameworks/android/AndroidManifest.xml");
-    filenames.push("frameworks/android/build.gradle");
-    filenames.push("frameworks/android/settings.gradle");
-    filenames.push("frameworks/android/strings.xml");
-    filenames.push("frameworks/android/activity_main.xml");
-
     steps.push(
       {
         ...STEPS.installationAndroid,
-        pointer: { filename: "frameworks/android/settings.gradle", range: "13" },
+        pointer: replacementAggregator.highlightRange(FILENAME_SETTINGSGRADLE, files[FILENAME_SETTINGSGRADLE], "installationAndroid"),
       },
       {
         ...STEPS.installationBuildGradle,
-        pointer: { filename: "frameworks/android/build.gradle", range: "41" },
+        pointer: replacementAggregator.highlightRange(FILENAME_BUILDGRADLE, files[FILENAME_BUILDGRADLE], "installationBuildGradle"),
       },
       {
         ...STEPS.installationAppManifest,
-        pointer: { filename: "frameworks/android/AndroidManifest.xml", range: "5" },
+        pointer: replacementAggregator.highlightRange(FILENAME_ANDROIDMANIFEST, files[FILENAME_ANDROIDMANIFEST], "installationAppManifest"),
       },
       {
         ...STEPS.registerApp,
-        pointer: { filename: "frameworks/android/strings.xml", range: "3" },
+        pointer: replacementAggregator.highlightRange(FILENAME_STRINGS, files[FILENAME_STRINGS], "registerApp"),
       },
       {
         ...STEPS.configureDeepLink,
-        pointer: { filename: "frameworks/android/AndroidManifest.xml", range: "27-35" },
+        pointer: replacementAggregator.highlightRange(FILENAME_ANDROIDMANIFEST, files[FILENAME_ANDROIDMANIFEST], "configureDeepLink"),
       },
       {
         ...STEPS.singleTop,
-        pointer: { filename: "frameworks/android/AndroidManifest.xml", range: "18" },
+        pointer: replacementAggregator.highlightRange(FILENAME_ANDROIDMANIFEST, files[FILENAME_ANDROIDMANIFEST], "singleTop"),
       },
       {
         ...STEPS.instantiate,
-        pointer: { filename: "frameworks/android/MainActivity.kt", range: "30-53" },
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "instantiate"),
       }
     );
     if (whitelabel === "yes") {
       steps.push({
         ...STEPS.whiteLabeling,
-        pointer: replacementAggregator.rangeOffsetEditor({ filename: "frameworks/android/MainActivity.kt", range: "30-31" }),
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "whiteLabeling"),
       });
     }
     if (customAuthentication === "yes") {
       steps.push({
         ...STEPS.CustomAuthentication,
-        pointer: replacementAggregator.rangeOffsetEditor({ filename: "frameworks/android/MainActivity.kt", range: "30-31" }),
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "CustomAuthentication"),
       });
     }
     if (mfa === "yes") {
       steps.push({
         ...STEPS.multiFactorAuthentication,
-        pointer: replacementAggregator.rangeOffsetEditor({ filename: "frameworks/android/MainActivity.kt", range: "54-55" }),
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "multiFactorAuthentication"),
       });
     }
     steps.push(
       {
         ...STEPS.setResultURL,
-        pointer: { filename: "frameworks/android/MainActivity.kt", range: "55-55" },
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "setResultURL"),
       },
       {
         ...STEPS.triggeringLogin,
-        pointer: { filename: "frameworks/android/MainActivity.kt", range: "75-82" },
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "triggeringLogin"),
       },
       {
         ...STEPS.triggeringLogout,
-        pointer: { filename: "frameworks/android/MainActivity.kt", range: "93-93" },
+        pointer: replacementAggregator.highlightRange(FILENAME_MAINACTIVITY, files[FILENAME_MAINACTIVITY], "triggeringLogout"),
       }
     );
+
+    filenames.push(FILENAME_MAINACTIVITY);
+    filenames.push(FILENAME_ANDROIDMANIFEST);
+    filenames.push(FILENAME_BUILDGRADLE);
+    filenames.push(FILENAME_SETTINGSGRADLE);
+    filenames.push(FILENAME_STRINGS);
+    filenames.push(FILENAME_ACTIVITY_MAIN_XML);
     return { filenames, files, steps };
   },
 };
