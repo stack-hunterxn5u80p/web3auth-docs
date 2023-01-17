@@ -24,7 +24,7 @@ import Tabs from "@theme/Tabs";
   title="Using Auth0 with Web3Auth Flutter SDK"
   description="Learn how to use Web3Auth Flutter SDK in your Flutter application with Auth0."
   image="https://web3auth.io/docs/contents/guides/banners/flutter-auth0.png"
-  slug="/guides/flutter"
+  slug="/guides/flutter-auth0"
 />
 
 This guide will cover the basics of how to use the Web3Auth Flutter SDK in your Flutter application with Auth0 and make blockchain calls to get access to user's
@@ -49,7 +49,7 @@ When integrating Web3Auth Flutter SDK with Social Login the flow looks something
 
 ![Web3Auth Core - Social Login Flow](/images/implicit-flow.svg)
 
-- When a user logs in with `Google` via Auth0, Auth0 sends a JWT `id_token` to the app. This JWT token is sent to the Web3Auth SDK's login function.
+- When a user logs in with `Google` via Auth0. Auth0 sends a JWT `id_token` to the app. This JWT token is sent to the Web3Auth SDK's login function.
 
 - Finally, on successful validation of the JWT token, Web3Auth SDK will generate a private key for the user, in a self custodial way, resulting in
   easy onboarding for your user to the application.
@@ -545,7 +545,7 @@ Logging out your user is as simple as calling the `web3AuthFlutter.logout()` fun
                       height: 10,
                     ),
                     const Text(
-                      'Welcome to Web3Auth x Flutter Demo',
+                      'Welcome to Web3Auth x Flutter Auth0 Demo',
                       style: TextStyle(fontSize: 14),
                     ),
                     const SizedBox(
