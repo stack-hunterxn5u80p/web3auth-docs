@@ -19,6 +19,7 @@ import { Web3Auth } from "@web3auth/modal";
 import { CHAIN_NAMESPACESS } from "@web3auth/base";
 import { OpenloginAdapter } from "@web3auth/openlogin-adapter";
 import { XrplPrivateKeyProvider, getXRPLChainConfig } from "@web3auth/xrpl-provider";
+import { convertStringToHex, Payment, xrpToDrops } from "xrpl";
 
 const web3auth = new Web3Auth({
   chainConfig: {
