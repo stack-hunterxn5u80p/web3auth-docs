@@ -7,6 +7,7 @@ description: "Installing Web3Auth Plug and Play React Native SDK | Documentation
 
 import TabItem from "@theme/TabItem";
 import Tabs from "@theme/Tabs";
+import ExpoWarning from "@site/src/common/docs/_expo-warning.mdx";
 
 ## Selecting your Workflow
 
@@ -15,21 +16,14 @@ In React Native, you have the choice to use one of the following workflows:
 ### Expo Managed Workflow
 
 Your Expo app is built on your Expo's cloud, so you don't have control over the native modules used in the app. Developers build managed workflow apps
-using `expo-cli` on their computer and a development client on their mobile devices. Managed workflows apps typically use one or more Expo services,
-such as push notifications, build, and updates.
+using `expo-cli` on their computers and a development client on their mobile devices. Managed workflow apps typically use one or more Expo services,
+such as push notifications, builds, and updates.
 
-:::caution
-
-The Web3Auth React Native PnP SDK is not compatible with "Expo Go" app. It is compatible only with Custom Dev Client and EAS builds. Please refer to
-the troubleshooting section for more on this.
-
-Please run `npx expo prebuild` to generate native code based on the version of expo a project has installed, before moving forward.
-
-:::
+<ExpoWarning />
 
 ### Bare React Native Workflow
 
-Your Bare React Native app is entirely built on your own machine. In this workflow the developer has complete control, along with the complexity that
+Your Bare React Native app is entirely built on your machine. In this workflow, the developer has complete control, along with the complexity that
 comes with that. Configuration with `app.json` / `app.config.js` is mostly not supported in this context; instead, you will need to configure each
 native project directly with Swift/Kotlin native modules. Check out the [troubleshooting section](/docs/sdk/pnp/react-native/install#troubleshooting)
 for fixing common issues.
@@ -65,7 +59,7 @@ installation steps depending on whether you are using the bare workflow or manag
 
 #### Expo Web Browser
 
-When using our SDK with a Expo-based React Native app (aka managed workflow), you have to install the `expo-web-browser` package as a `WebBrowser`
+When using our SDK with an Expo-based React Native app (aka managed workflow), you have to install the `expo-web-browser` package as a `WebBrowser`
 implementation.
 
 ```shell
@@ -104,7 +98,7 @@ in the device.
 
 #### Expo Secure Store
 
-When using our SDK with a Expo-based React Native app (aka managed workflow), you have to install the `expo-secure-store` package as a `Storage`
+When using our SDK with an Expo-based React Native app (aka managed workflow), you have to install the `expo-secure-store` package as a `Storage`
 implementation.
 
 ```shell
@@ -135,7 +129,7 @@ properly.
 
 - Adding URL scheme to `app.json`
 
-To allow the Expo based SDK to work with exported Expo Android apps, you need to add the designated scheme into `app.json`
+To allow the Expo-based SDK to work with exported Expo Android apps, you need to add the designated scheme into `app.json`
 
 ```json title="app.json"
 {
@@ -166,7 +160,7 @@ You may refer to [these example apps](/examples?product=Plug+and+Play&sdk=Plug+a
 
 ### Bare React Native Workflow
 
-For the bare workflow, you need to perform additional installation steps, alongside specific configuration for Android and iOS separately.
+For the bare workflow, you need to perform additional installation steps, alongside specific configurations for Android and iOS separately.
 
 #### Android
 
@@ -194,7 +188,8 @@ targetSdkVersion = 31
 </intent-filter>
 ```
 
-- SDK version 31 requires you to explicitly define `android:exported="true"` in `AndroidManifest.xml`, check whether it is correctly present or not.
+- SDK version 31 requires you to explicitly define `android:exported="true"` in `AndroidManifest.xml`, and check whether it is correctly present or
+  not.
 
 ```xml title="android/app/src/main/AndroidManifest.xml"
 <activity
@@ -227,11 +222,12 @@ platform :ios, '14'
 - Install the Cocoa Pods within your project directory.
 
 ```shell
-cd ios && pod install && cd ..
+cd ios
+pod install
 ```
 
-- In iOS, you don't need to add `redirectUrl` as a iOS Custom URL Scheme, however, you may can add it to your `Info.plist`, but it is not required.
-  Make sure your `redirectUrl` is registered in the [Web3Auth Developer Dashboard](https://dashboard.web3auth.io).
+- In iOS, you don't need to add `redirectUrl` as an iOS Custom URL Scheme, however, you may add it to your `Info.plist`, but it is not required. Make
+  sure your `redirectUrl` is registered in the [Web3Auth Developer Dashboard](https://dashboard.web3auth.io).
 
 :::tip
 
