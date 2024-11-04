@@ -1,7 +1,7 @@
 ---
-title: "Initializing MPC Core Kit JS SDK"
-sidebar_label: "Initialize"
-description: "Web3Auth MPC Core Kit JS SDK - Initialize | Documentation - Web3Auth"
+title: "Initializing MPC Core Kit JS SDK for Web"
+sidebar_label: "Initialize Web"
+description: "Web3Auth MPC Core Kit JS SDK - Initialize for Web | Documentation - Web3Auth"
 ---
 
 import ChainConfig from "@site/src/common/sdk/pnp/web/_chain-config.mdx";
@@ -9,64 +9,20 @@ import Web3AuthOptions from "@site/src/common/sdk/pnp/web/_web3authcore-options.
 import TabItem from "@theme/TabItem";
 import Tabs from "@theme/Tabs";
 
-After Installation, the next step to use Web3Auth MPC Core Kit is to Initialize the SDK.
+After installation, the next step to use Web3Auth MPC Core Kit is to configure & initialize the SDK.
 
-However, the Initialization is a two step process, ie.
+1. [Configure Web3AuthMPCCoreKit instance](#configure-instance)
+2. [Initialize Web3AuthMPCCoreKit](#initialize-web3authmpccorekit)
 
-- [Instantiation of `Web3AuthMPCCoreKit`](#instantiating-web3authmpccorekit)
-- [Initialization of `Web3AuthMPCCoreKit`](#initializing-web3authmpccorekit)
+## Configure Instance
 
-## Instantiating Web3AuthMPCCoreKit
+Please note that these are the most critical steps where you need to pass on different parameters
+according to the preference of your project.
 
-#### Import the `Web3AuthMPCCoreKit` class from `@web3auth/mpc-core-kit` package.
+### Parameters
 
-```tsx
-import { Web3AuthMPCCoreKit, WEB3AUTH_NETWORK } from "@web3auth/mpc-core-kit";
-```
-
-:::info Additional imports needed for React Native
-
-In order to make this SDK compatible with the React Native development environment, you need to
-additionally import the following packages:
-
-```tsx
-import EncryptedStorage from "react-native-encrypted-storage"; // Used to store the session & device factor keys
-import * as TssLibRN from "@toruslabs/react-native-tss-lib-bridge"; // The TSS library for React Native
-import { Bridge } from "@toruslabs/react-native-tss-lib-bridge"; // A bridge to be imported to the React Native environment
-```
-
-While initializing the SDK, you need to pass the `EncryptedStorage` and `TssLibRN` as arguments to
-the `Web3AuthOptions` object. The `Bridge` is used to bridge the TSS library to the React Native
-environment, it has to be imported in the React Native environment, at the end of the page.
-
-```tsx title="App.tsx"
-import { Bridge } from "@toruslabs/react-native-tss-lib-bridge";
-
-export default function App() {
-  // Misc App related functions
-  return (
-    <View>
-      {/* <YOUR APP GOES HERE> */}
-      // focus-next-line
-      <Bridge /> // <- Add this line
-    </View>
-  );
-}
-```
-
-:::
-
-#### Assign the `Web3AuthMPCCoreKit` class to a variable
-
-```javascript
-const coreKitInstance = new Web3AuthMPCCoreKit(Web3AuthOptions);
-```
-
-This Web3AuthMPCCoreKit constructor takes an object with `Web3AuthOptions` as input.
-
-### Arguments
-
-#### `Web3AuthOptions`
+The Web3AuthMPCCoreKit constructor takes an object with `Web3AuthOptions` as input which helps you
+configure the SDK.
 
 <Tabs
   defaultValue="table"
@@ -78,21 +34,22 @@ This Web3AuthMPCCoreKit constructor takes an object with `Web3AuthOptions` as in
 
 <TabItem value="table">
 
-| Parameter                 | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
-| ------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `web3AuthClientId`        | The Web3Auth Client ID for your application. Find one at https://dashboard.web3auth.io                                                                                                                                                                                                                                                                                                                                                                               |
-| `manualSync?`             | Enables you to manually sync with the Web3Auth Metadata Server, helping you manage the API calls to the server. Ideal for managing custom flows. Default value is false.                                                                                                                                                                                                                                                                                             |
-| `baseUrl?`                | URL of the service worker handling the authentication in popup flow. For general usecases, you don't need to change this value. Default value is `${window.location.origin}/serviceworker`.                                                                                                                                                                                                                                                                          |
-| `web3AuthNetwork?`        | Web3Auth Network used for MPC Wallet Management. Use Devnet in testing environment and Mainnet in production environment. Default value is `Mainnet`.                                                                                                                                                                                                                                                                                                                |
-| `sessionTime?`            | Determine the session length in seconds. By default the value is set at 86400 seconds, ie. 1 day.                                                                                                                                                                                                                                                                                                                                                                    |
-| `uxMode?`                 | **Four uxModes** are supported: <ul><li>`'popup'`: In this uxMode, a popup will be shown to user for login.</li><li>`'redirect'`: In this uxMode, user will be redirected to a new window tab for login.</li><li>`'nodejs'`: Use this for Node.js projects.</li><li>`'react-native'`: Use this for React Native apps.</li></ul> Use of `'redirect'` mode is recommended in browsers where popups might get blocked.                                                  |
-| `enableLogging?`          | Enables Logs for the SDK. Default value is false.                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| `redirectPathName?`       | Specifies the url path where user will be redirected after login. Redirect Uri for OAuth is baseUrl/redirectPathName.                                                                                                                                                                                                                                                                                                                                                |
-| `disableHashedFactorKey?` | Disables the Hashed Key, making the sure user logs in always in a non-custodial mode. Recommended only if you have proper MFA flow setup for the user while creating the account. Default value is false.                                                                                                                                                                                                                                                            |
-| `tssLib`                  | The threshold signing library to use: <ul><li>For secp256k1 keyType, you can use the `@toruslabs/tss-dkls-lib`.</li><li> For ed25519 keyType you can use `@toruslabs/tss-frost-lib`</li></ul>.                                                                                                                                                                                                                                                                       |
-| `hashedFactorNonce?`      | Nonce for the hashed factor. Default value is `Web3AuthOptions.web3AuthClientId`.                                                                                                                                                                                                                                                                                                                                                                                    |
-| `storage`                 | Defines the storage for mpc-core-kit's local state.                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `useDKG?`                 | Specifies whether to use DKG or not. If set to false, the key would be securely generated on the client side, and imported to Web3Auth network. If set to true, the key would be generated using a distributed network. Setting the flag to false, and generating a key on the client side significantly improves the speed of first-time login. The default value for:<ul><li> For secp256k1 keyType, is `true` </li><li> For ed25519 keyType, is `false`</li></ul> |
+| Parameter                   | Description                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `web3AuthClientId`          | The Web3Auth Client ID for your application. Find one at https://dashboard.web3auth.io                                                                                                                                                                                                                                                                                                                                                                    |
+| `manualSync?`               | Enables you to manually sync with the Web3Auth Metadata Server, helping you manage the API calls to the server. We recommend using this approach. Default value is false.                                                                                                                                                                                                                                                                                 |
+| `baseUrl?`                  | URL of the service worker handling the authentication in popup flow. For general usecases, you don't need to change this value. Default value is `${window.location.origin}/serviceworker`.                                                                                                                                                                                                                                                               |
+| `web3AuthNetwork?`          | Web3Auth Network used for MPC Wallet Management. Use `WEB3AUTH_NETWORK.DEVNET` in testing environment and `WEB3AUTH_NETWORK.Mainnet` in production environment. Default value is `WEB3AUTH_NETWORK.Mainnet`.                                                                                                                                                                                                                                              |
+| `sessionTime?`              | Determine the session length in seconds. By default the value is set at 86400 seconds, ie. 1 day.                                                                                                                                                                                                                                                                                                                                                         |
+| `uxMode?`                   | Four uxModes are supported: <ul><li>`'popup'`: In this uxMode, a popup will be shown to user for login.</li><li>`'redirect'`: In this uxMode, user will be redirected to a new window tab for login.</li><li>`'nodejs'`: Use this for Node.js projects.</li><li>`'react-native'`: Use this for React Native apps.</li></ul> Use of `'redirect'` mode is recommended in browsers where popups might get blocked.                                           |
+| `enableLogging?`            | Enables Logs for the SDK. Default value is false.                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `redirectPathName?`         | Specifies the url path where user will be redirected after login. Redirect Uri for OAuth is `baseUrl/redirectPathName`.                                                                                                                                                                                                                                                                                                                                   |
+| `disableHashedFactorKey?`   | Disables the Hashed Key, making the sure user logs in always in a non-custodial mode. Recommended only if you have proper MFA flow setup for the user while creating the account. Default value is false.                                                                                                                                                                                                                                                 |
+| `tssLib`                    | The threshold signing library to use: <ul><li>For secp256k1 keyType, you can use the `@toruslabs/tss-dkls-lib`</li><li> For ed25519 keyType you can use `@toruslabs/tss-frost-lib`</li></ul>                                                                                                                                                                                                                                                              |
+| `hashedFactorNonce?`        | Nonce for the hashed factor. Default value is `web3AuthClientId`. [Learn more about hashed factor](/docs/sdk/core-kit/mpc-core-kit/#hashed-cloud-factor).                                                                                                                                                                                                                                                                                                 |
+| `storage`                   | Defines the storage for MPC Core Kit's state.                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `useDKG?`                   | Specifies whether to use DKG or not. If set to false, the key would be securely generated on the client side, and imported to Web3Auth network. If set to true, the key would be generated using a distributed network.Setting the flag to false, and generating a key on the client side significantly improves the speed of first-time login. The default value secp256k1 is `true`. Please note, it is not supported for ed25519, and is always false. |
+| `useClientGeneratedTSSKey?` | Specifies whether to use client generated TSS key or not. The default value is set to `false` for secp256k1 and `true` for ed25519. The default value is set to `true` for ed25519 as it allows users to export the ed25519 key.                                                                                                                                                                                                                          |
 
 </TabItem>
 
@@ -232,18 +189,15 @@ export declare const UX_MODE: {
 ```
 
 </TabItem>
-
 </Tabs>
 
-### Example
-
-#### Web
+### Usage
 
 <Tabs
   defaultValue="secp256k1"
   values={[
-    { label: "secp256k1 KeyType", value: "secp256k1" },
-    { label: "ed25519 KeyType", value: "ed25519" },
+    { label: "Secp256k1", value: "secp256k1" },
+    { label: "Ed25519", value: "ed25519" },
   ]}
 >
 
@@ -251,7 +205,6 @@ export declare const UX_MODE: {
 
 ```javascript
 import { Web3AuthMPCCoreKit, WEB3AUTH_NETWORK } from "@web3auth/mpc-core-kit";
-// focus-next-line
 import { tssLib } from "@toruslabs/tss-dkls-lib";
 
 const coreKitInstance = new Web3AuthMPCCoreKit({
@@ -269,7 +222,6 @@ const coreKitInstance = new Web3AuthMPCCoreKit({
 
 ```javascript
 import { Web3AuthMPCCoreKit, WEB3AUTH_NETWORK } from "@web3auth/mpc-core-kit";
-// focus-next-line
 import { tssLib } from "@toruslabs/tss-frost-lib";
 
 const coreKitInstance = new Web3AuthMPCCoreKit({
@@ -284,36 +236,12 @@ const coreKitInstance = new Web3AuthMPCCoreKit({
 </TabItem>
 </Tabs>
 
-#### React Native
+## Initialize Web3AuthMPCCoreKit
 
-```ts
-import { Web3AuthMPCCoreKit, WEB3AUTH_NETWORK } from "@web3auth/mpc-core-kit";
-import EncryptedStorage from "react-native-encrypted-storage"; // Used to store the session & device factor keys
-import * as TssLibRN from "@toruslabs/react-native-tss-lib-bridge"; // The TSS library for React Native
+To initialize the instance, you need to call the `init` method. The method also takes the
+`InitParams` as an input.
 
-const coreKitInstance = new Web3AuthMPCCoreKit({
-  web3AuthClientId:
-    "BILuyqFCuDXAqVmAuMbD3c4oWEFd7PUENVPyVC-zmsF9euHAvUjqbTCpKw6gO05DBif1YImIVtyaxmEbcLLlb6w",
-  web3AuthNetwork: WEB3AUTH_NETWORK.MAINNET,
-  chainConfig,
-  setupProviderOnInit: false,
-  uxMode: "react-native",
-  asyncStorageKey: {
-    getItem: async (key: string) => {
-      return EncryptedStorage.getItem(key);
-    },
-    setItem: async (key: string, value: string) => {
-      return EncryptedStorage.setItem(key, value);
-    },
-  },
-  tssLib: TssLibRN,
-  manualSync: true, // This is the recommended approach
-});
-```
-
-## Initializing Web3AuthMPCCoreKit
-
-#### `init(params?: InitParams)`
+### Parameters
 
 <Tabs
   defaultValue="table"
@@ -325,10 +253,10 @@ const coreKitInstance = new Web3AuthMPCCoreKit({
 
 <TabItem value="table">
 
-| Parameter              | Description                                        |
-| ---------------------- | -------------------------------------------------- |
-| `handleRedirectResult` | `true` to handle the redirect result during `init` |
-| `rehydrate`            | `true` to rehydrate the session during `init`      |
+| Parameter              | Description                                                               |
+| ---------------------- | ------------------------------------------------------------------------- |
+| `handleRedirectResult` | Handles the redirect result during initialization. Default value is true. |
+| `rehydrate`            | Rehydrates the session during initialization. Default value is true.      |
 
 </TabItem>
 
@@ -353,11 +281,9 @@ export interface InitParams {
 
 </Tabs>
 
-The final step in the initialization process is to initialize the `Web3AuthMPCCoreKit` instance, ie.
-`coreKitInstance` in our case.
-
-This is done by calling the `init` method of `coreKitInstance`.
+### Usage
 
 ```ts
+// Web3AuthMPCCoreKit instance from previous steps
 await coreKitInstance.init();
 ```
